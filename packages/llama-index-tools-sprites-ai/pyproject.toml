@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-sprites-ai"
+version = "0.1.0"
+description = "LlamaIndex tool spec for Sprites AI (sprites.ai), the AI ads agent: make and run Google, Meta, LinkedIn, TikTok, Reddit and Microsoft ads from a LlamaIndex agent, every change approved by you."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<4.0"
+authors = [{ name = "Sprites AI", email = "siamak@spritesai.com" }]
+keywords = ["llama-index", "llamaindex", "mcp", "sprites", "ads", "google-ads", "meta-ads", "linkedin-ads", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+  "sprites-mcp>=0.1.0",
+  "llama-index-core>=0.13,<0.15",
+  "llama-index-tools-mcp>=0.4.8",
+]
+
+[project.urls]
+Homepage = "https://www.sprites.ai/mcp"
+Documentation = "https://github.com/sprites-ai/sprites-mcp-python/tree/main/packages/llama-index-tools-sprites-ai#readme"
+Repository = "https://github.com/sprites-ai/sprites-mcp-python"
+Issues = "https://github.com/sprites-ai/sprites-mcp-python/issues"
+
+# LlamaHub reads this block to list the tool.
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.tools.sprites_ai"
+
+[tool.llamahub.class_authors]
+SpritesToolSpec = "sprites-ai"
+
+[tool.hatch.build.targets.wheel]
+include = ["llama_index/tools/sprites_ai"]
+
+[tool.hatch.build.targets.sdist]
+include = ["llama_index/", "tests/", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

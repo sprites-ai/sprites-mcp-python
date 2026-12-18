@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-sprites"
+version = "0.1.0"
+description = "LangChain integration for Sprites, the AI ads agent: make and run Google, Meta, LinkedIn, TikTok, Reddit and Microsoft ads from a LangChain or LangGraph agent, every change approved by you."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sprites AI", email = "siamak@spritesai.com" }]
+keywords = ["langchain", "langgraph", "mcp", "sprites", "ads", "google-ads", "meta-ads", "linkedin-ads", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = [
+  "sprites-mcp>=0.1.0",
+  "langchain-core>=0.3",
+  "langchain-mcp-adapters>=0.3.2",
+  # langchain-mcp-adapters 0.3.1 and earlier resolve against mcp 2.x, whose session API
+  # they do not speak (list_tools(cursor=...), 3-tuple transport); 0.3.2 pins mcp<2 itself.
+  "mcp>=1.24,<2",
+]
+
+[project.urls]
+Homepage = "https://www.sprites.ai/mcp"
+Documentation = "https://github.com/sprites-ai/sprites-mcp-python/tree/main/packages/langchain-sprites#readme"
+Repository = "https://github.com/sprites-ai/sprites-mcp-python"
+Issues = "https://github.com/sprites-ai/sprites-mcp-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_sprites"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sprites-mcp"
+version = "0.1.0"
+description = "Python client for the Sprites Ads MCP server: OAuth sign-in, token cache and an MCP session to the AI ads agent for Google, Meta, LinkedIn, TikTok, Reddit and Microsoft Ads."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sprites AI", email = "siamak@spritesai.com" }]
+keywords = ["mcp", "model-context-protocol", "sprites", "ads", "google-ads", "meta-ads", "linkedin-ads", "tiktok-ads", "ai-agent", "oauth"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+# LangChain's MCP adapters pin mcp<2 and LlamaIndex's MCP tools require mcp>=2; this client
+# runs on both (see sprites_mcp/compat.py).
+dependencies = ["mcp>=1.24,<3"]
+
+[project.scripts]
+sprites-mcp = "sprites_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://www.sprites.ai/mcp"
+Documentation = "https://github.com/sprites-ai/sprites-mcp-python#readme"
+Repository = "https://github.com/sprites-ai/sprites-mcp-python"
+Issues = "https://github.com/sprites-ai/sprites-mcp-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sprites_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
